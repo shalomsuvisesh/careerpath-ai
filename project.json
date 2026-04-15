@@ -1,0 +1,22 @@
+{
+  "overview": "A fully-featured AI-powered career guidance website that helps users discover ideal career paths through a 7-step assessment quiz, get personalized career recommendations with fit scores, follow a structured learning roadmap, and practice interview skills with a mock simulator — all running entirely in the browser.",
+  "features": [
+    "Landing page with hero, feature highlights, and CTAs",
+    "7-step career assessment quiz with progress tracking",
+    "AI recommendations dashboard with fit scores and salary ranges",
+    "Personalized learning roadmap with phases and progress tracking",
+    "Interview prep with 20-question bank and mock simulator with timer",
+    "User account/settings with localStorage persistence and protected routes"
+  ],
+  "category": "productivity",
+  "tags": [
+    "career",
+    "ai",
+    "education",
+    "assessment",
+    "interview-prep",
+    "roadmap",
+    "frontend-only"
+  ],
+  "last_updated": "2026-04-15T05:55:05.354Z"
+}

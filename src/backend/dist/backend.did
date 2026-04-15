@@ -1,0 +1,99 @@
+type UserProfilePublic = 
+ record {
+   completedAssessment: bool;
+   email: text;
+   name: text;
+   "principal": UserId;
+   selectedCareerPathId: opt CareerPathId;
+ };
+type UserId = principal;
+type Timestamp = int;
+type Resource = 
+ record {
+   resourceType: text;
+   title: text;
+   url: text;
+ };
+type RecommendedPath = 
+ record {
+   careerPathId: CareerPathId;
+   fitScore: nat;
+   reasoning: text;
+ };
+type QuestionId = nat;
+type QuestionCategory = 
+ variant {
+   behavioral;
+   situational;
+   technical;
+ };
+type PhaseId = nat;
+type Phase = 
+ record {
+   description: text;
+   id: PhaseId;
+   modules: vec Module;
+   title: text;
+ };
+type ModuleId = nat;
+type Module = 
+ record {
+   description: text;
+   duration: text;
+   id: ModuleId;
+   resources: vec Resource;
+   title: text;
+ };
+type InterviewQuestion = 
+ record {
+   category: QuestionCategory;
+   followUps: vec text;
+   id: QuestionId;
+   tips: vec text;
+   title: text;
+ };
+type CareerPathId = nat;
+type CareerPath = 
+ record {
+   description: text;
+   id: CareerPathId;
+   phases: vec Phase;
+   requiredSkills: vec text;
+   salaryRange: text;
+   title: text;
+ };
+type AssessmentResult = 
+ record {
+   answers: vec AssessmentAnswer;
+   completedAt: Timestamp;
+   recommendedPaths: vec RecommendedPath;
+   userId: UserId;
+ };
+type AssessmentQuestion = 
+ record {
+   id: nat;
+   options: vec text;
+   "text": text;
+ };
+type AssessmentAnswer = 
+ record {
+   questionIndex: nat;
+   selectedOption: nat;
+ };
+service : {
+  bookmarkQuestion: (questionId: QuestionId) -> (bool);
+  getAssessmentQuestions: () -> (vec AssessmentQuestion) query;
+  getAssessmentResult: () -> (opt AssessmentResult) query;
+  getBookmarkedQuestions: () -> (vec InterviewQuestion) query;
+  getCareerPath: (id: CareerPathId) -> (opt CareerPath) query;
+  getCareerPaths: () -> (vec CareerPath) query;
+  getInterviewQuestions: (category: opt QuestionCategory) ->
+   (vec InterviewQuestion) query;
+  getModuleProgress: (careerPathId: CareerPathId) -> (vec ModuleId) query;
+  getUserProfile: () -> (opt UserProfilePublic) query;
+  saveAssessmentResult: (answers: vec AssessmentAnswer) -> (AssessmentResult);
+  saveUserProfile: (name: text, email: text) -> ();
+  selectCareerPath: (careerPathId: CareerPathId) -> ();
+  updateModuleProgress: (careerPathId: CareerPathId, moduleId: ModuleId,
+   completed: bool) -> ();
+}

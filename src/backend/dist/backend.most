@@ -1,0 +1,110 @@
+// Version: 1.0.0
+type AssessmentAnswer__257015474 =
+  {questionIndex : Nat; selectedOption : Nat};
+type AssessmentResult__33901165 =
+  {
+    answers : [AssessmentAnswer__257015474];
+    completedAt : Timestamp__301639476;
+    recommendedPaths : [RecommendedPath__509861079];
+    userId : UserId__158757552
+  };
+type CareerPathId__292122690 = Nat;
+type CareerPath__891494505 =
+  {
+    description : Text;
+    id : CareerPathId__292122690;
+    phases : [Phase__78357271];
+    requiredSkills : [Text];
+    salaryRange : Text;
+    title : Text
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InterviewQuestion__355161364 =
+  {
+    category : QuestionCategory__455655072;
+    followUps : [Text];
+    id : QuestionId__77764146;
+    tips : [Text];
+    title : Text
+  };
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type ModuleId__206552371 = Nat;
+type Module__917969959 =
+  {
+    description : Text;
+    duration : Text;
+    id : ModuleId__206552371;
+    resources : [Resource__230291975];
+    title : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type PhaseId__400956601 = Nat;
+type Phase__78357271 =
+  {
+    description : Text;
+    id : PhaseId__400956601;
+    modules : [Module__917969959];
+    title : Text
+  };
+type QuestionCategory__455655072 = {#behavioral; #situational; #technical};
+type QuestionId__77764146 = Nat;
+type RecommendedPath__509861079 =
+  {careerPathId : CareerPathId__292122690; fitScore : Nat; reasoning : Text};
+type Resource__230291975 = {resourceType : Text; title : Text; url : Text};
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__1009003526 =
+  {
+    var completedAssessment : Bool;
+    var email : Text;
+    var name : Text;
+    principal : UserId__158757552;
+    var selectedCareerPathId : ?CareerPathId__292122690
+  };
+actor {
+  stable assessmentResults :
+    {
+      var root : Node__46230540<Principal, AssessmentResult__33901165>;
+      var size : Nat__490723111
+    };
+  stable bookmarks :
+    {
+      var root :
+        Node__46230540<Principal, Set__532252804<QuestionId__77764146>>;
+      var size : Nat__490723111
+    };
+  stable careerPaths :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CareerPath__891494505]];
+      var elementIndex : Nat__490723111
+    };
+  stable interviewQuestions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?InterviewQuestion__355161364]];
+      var elementIndex : Nat__490723111
+    };
+  stable moduleProgress :
+    {var root : Node__46230540<Text, Bool>; var size : Nat__490723111};
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__1009003526>;
+      var size : Nat__490723111
+    }
+};
